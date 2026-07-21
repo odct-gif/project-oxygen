@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project Oxygen · Rapido — Manager Enablement Program</title>
+<meta name="description" content="Project Oxygen is Rapido's manager enablement program — a practical playbook covering the six non-negotiable duties of great management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FOUNDER'S DECK BRAND PALETTE & WARM PARCHMENT STYLING
+   Background: Warm Light Parchment (#FAF5EA) with subtle deck watermarks
+   Dark Blue Text: Deep Royal Navy (#0F2451 / #122456)
+   Rapido Yellow: Bright Brand Gold (#FFC900)
+   ============================================================ */
+:root {
+  --bg: #FAF5EA;              /* Slide 8 Parchment background */
+  --bg-subtle: #F4EEDC;
+  --surface: #FFFFFF;
+  --surface-2: #F7F1E3;        /* Soft warm paper card */
+  
+  --navy: #0F2451;             /* Deep Royal Blue from Deck */
+  --navy-soft: #1C3973;
+  --ink: #0F2451;              /* Primary text is Deep Royal Blue */
+  --ink-soft: #3B4E6B;         /* Medium Slate Blue */
+  --mute: #7A8AA3;
+  --line: #E5DFC8;
+  
+  --gold: #FFC900;             /* Rapido Yellow */
+  --gold-deep: #E6B400;
+  --gold-soft: #FFF4C2;
+  
+  --blue-accent: #0F2451;      /* Project in Dark Blue */
+  --coral: #E2694B;
+  
+  --shadow-sm: 0 2px 8px rgba(15, 36, 81, 0.06), 0 1px 3px rgba(15, 36, 81, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 36, 81, 0.09), 0 2px 6px rgba(15, 36, 81, 0.05);
+  --shadow-lg: 0 14px 40px rgba(15, 36, 81, 0.14);
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --r: 18px;
+  --maxw: 1160px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* Deck Parchment Texture Background with Coffee Stain Watermarks */
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(ellipse at 85% 15%, rgba(255, 201, 0, 0.12), transparent 45%),
+    radial-gradient(ellipse at 15% 75%, rgba(15, 36, 81, 0.05), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(244, 238, 220, 0.4), transparent 70%);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.modal-open { overflow: hidden; }
+::selection { background: var(--gold); color: var(--navy); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 26px; }
+.eyebrow {
+  font-family: "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.deck-divider {
+  width: 100%;
+  border-top: 2px dashed var(--gold);
+  margin: 28px 0;
+  opacity: 0.85;
+}
+
+/* ---------- ANNOUNCEMENT STRIP ---------- */
+.marquee {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: var(--navy);
+  color: var(--gold);
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 201, 0, 0.25);
+  padding: 0 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.marquee::-webkit-scrollbar { display: none; }
+.marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin: 0 auto;
+  white-space: nowrap;
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.marquee-track span {
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: .95;
+  position: relative;
+  white-space: nowrap;
+}
+.marquee-track span::after { content: "·"; color: var(--gold); margin-left: 12px; }
+.marquee-track span:last-child::after { content: ""; }
+
+/* ---------- NAV ---------- */
+nav {
+  position: fixed;
+  top: 32px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 26px;
+  background: rgba(250, 245, 234, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  transition: all .3s var(--ease);
+}
+nav.scrolled { padding: 10px 26px; background: rgba(250, 245, 234, 0.96); box-shadow: var(--shadow-sm); }
+.brand { display: flex; align-items: center; gap: 9px; font-family: "Archivo"; font-weight: 900; font-size: 16px; color: var(--navy); }
+.o2-badge { display: inline-flex; align-items: center; justify-content: center; font-family: "Archivo"; font-weight: 900; font-size: 10.5px; letter-spacing: .02em; color: var(--navy); background: var(--gold); padding: 3px 7px; border-radius: 7px; line-height: 1; }
+.navlinks { display: flex; gap: 26px; align-items: center; }
+.navlinks a { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); position: relative; padding: 4px 0; transition: color .2s; }
+.navlinks a:hover { color: var(--navy); }
+.navlinks a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--gold); transition: width .25s var(--ease); }
+.navlinks a:hover::after { width: 100%; }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 85px;
+  padding-bottom: 60px;
+}
+
+.hero-inner { position: relative; z-index: 2; padding: 0 24px; max-width: 820px; margin: 0 auto; }
+.hero .eyebrow { margin-bottom: 16px; margin-top: 10px; }
+
+/* Main Title: Project in Dark Blue, Oxygen in Yellow */
+.hero h1 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 900;
+  font-size: clamp(52px, 10vw, 110px);
+  line-height: .95;
+  letter-spacing: -.03em;
+  margin-bottom: 10px;
+}
+.hero h1 .title-project { color: var(--navy); }
+.hero h1 .title-oxygen { color: var(--gold); }
+.hero h1 .under { display: block; height: 6px; width: 140px; margin: 14px auto 0; border-radius: 5px; background: linear-gradient(90deg, var(--navy), var(--gold)); }
+
+.hero .sub { margin-top: 20px; font-size: clamp(15px, 1.4vw, 18px); color: var(--ink-soft); max-width: 560px; margin-left: auto; margin-right: auto; font-weight: 500; }
+
+/* Hero Artwork Frame: Rapido Connecting The City (Just below header title!) */
+.hero-art-box {
+  max-width: 920px;
+  width: 100%;
+  margin: 32px auto 36px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 4px solid var(--surface);
+  position: relative;
+  background: var(--surface);
+}
+.hero-art-box img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+}
+.hero-art-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-family: "Archivo";
+  font-weight: 900;
+  font-size: clamp(13px, 2.2vw, 18px);
+  padding: 8px 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  white-space: nowrap;
+}
+
+.hero-why {
+  position: relative;
+  margin: 30px auto 0;
+  max-width: 700px;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.hero-why:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.hero-why .hd-tag { display: inline-flex; align-items: center; gap: 7px; font-family: "Archivo"; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+.hero-why .hd-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.hero-why p { font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
+.hero-why p + p { margin-top: 10px; }
+.hero-why p b { color: var(--navy); font-weight: 700; }
+
+/* ---------- WHY SECTION ("WE LISTENED...") ---------- */
+.why { padding: 90px 0 80px; background: var(--surface); border-top: 1px solid var(--line); }
+.why .wrap { max-width: 940px; }
+.why h2 { font-family: "Archivo"; font-weight: 900; font-size: clamp(28px, 3.8vw, 42px); letter-spacing: -.02em; margin-bottom: 8px; color: var(--navy); }
+
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; align-items: stretch; gap: 18px; margin-top: 26px; }
+@media(max-width:820px){ .why-grid { grid-template-columns: 1fr; } }
+.why-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); opacity: 0; animation: cardIn .5s var(--ease) forwards; }
+.why-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+.why-card .wn { font-family: "Archivo"; font-size: 26px; font-weight: 900; color: var(--gold-deep); margin-bottom: 8px; }
+.why-card h3 { font-family: "Archivo"; font-weight: 800; font-size: 16.5px; margin-bottom: 8px; color: var(--navy); }
+.why-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; flex: 1; }
+
+/* AI Bot Card */
+.ai-bot-card {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 28px;
+  background: var(--gold-soft);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.ai-bot-left { display: flex; align-items: center; gap: 16px; }
+.ai-bot-icon { width: 50px; height: 50px; border-radius: 14px; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.ai-bot-text h4 { font-family: "Archivo"; font-weight: 900; font-size: 17px; color: var(--navy); margin-bottom: 3px; }
+.ai-bot-text p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+.ai-bot-badge { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 100px; background: var(--navy); color: var(--gold); font-family: "Archivo"; font-weight: 800; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+.ai-bot-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulseDot 2s infinite; }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@media(max-width:640px){ .ai-bot-card { flex-direction: column; align-items: flex-start; } .ai-bot-badge { width: 100%; justify-content: center; } }
+
+/* Across Cities · Across Functions · Across Teams Card */
+.cities-art-card {
+  margin-top: 28px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-2);
+}
+.cities-art-card img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+.cities-art-bar { padding: 18px 24px; background: var(--surface); font-family: "Archivo"; font-weight: 800; font-size: 15px; color: var(--navy); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+
+.media-frame{margin-top:28px;border-radius:18px;overflow:hidden;border:1.5px dashed var(--gold-deep);background:linear-gradient(135deg,var(--gold-soft),var(--surface-2));min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:26px;position:relative;transition:border-color .25s var(--ease),background .25s var(--ease)}
+.media-frame.drag-over{border-color:var(--gold);background:var(--gold-soft)}
+.media-frame.has-media{padding:0;border-style:solid;border-color:var(--line);min-height:0}
+.media-frame .mf-icon{width:54px;height:54px;border-radius:14px;background:var(--gold);display:flex;align-items:center;justify-content:center;transition:transform .25s var(--ease)}
+.media-frame:hover .mf-icon{transform:scale(1.08) rotate(-4deg)}
+.media-frame .mf-icon svg{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:1.7}
+.media-frame p{font-size:12.5px;color:var(--mute);max-width:320px}
+.media-frame .mf-btn{font-family:"Archivo";font-weight:800;font-size:13px;background:var(--navy);color:var(--gold);border:none;border-radius:100px;padding:10px 20px;cursor:pointer;transition:transform .2s var(--ease),background .2s var(--ease)}
+.media-frame .mf-btn:hover{background:#000;transform:translateY(-1px)}
+.media-frame .mf-preview-wrap{position:relative;width:100%}
+.media-frame img.mf-preview,.media-frame video.mf-preview{width:100%;max-height:420px;object-fit:cover;display:block}
+.media-frame .mf-remove{position:absolute;top:12px;right:12px;background:rgba(15,36,81,.8);backdrop-filter:blur(6px);color:#fff;border:none;border-radius:100px;padding:7px 14px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:"Archivo"}
+
+.toolkit-intro{margin-top:24px;font-size:14.5px;font-weight:700;color:var(--navy)}
+.toolkit-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;align-items:stretch;gap:12px;margin-top:16px}
+.toolkit-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease);opacity:0;animation:cardIn .5s var(--ease) forwards}
+.toolkit-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.toolkit-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;border-radius:8px;background:var(--gold);color:var(--navy);font-family:"Archivo";font-size:11px;font-weight:900;margin-bottom:10px}
+.toolkit-card h3{font-family:"Archivo";font-size:15px;font-weight:800;margin-bottom:6px;color:var(--navy)}
+.toolkit-card p{font-size:12px;line-height:1.5;color:var(--ink-soft);flex:1}
+@media(max-width:820px){.toolkit-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.toolkit-grid{grid-template-columns:1fr}}
+
+/* ---------- DUTIES GRID ---------- */
+.duties{padding:90px 0 100px;background:var(--bg);border-top:1px solid var(--line)}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head h2{font-family:"Archivo";font-weight:900;font-size:clamp(26px,3.8vw,42px);line-height:1.06;letter-spacing:-.02em;color:var(--navy)}
+.sec-head p{margin-top:14px;color:var(--ink-soft);font-size:15px;max-width:580px}
+.sec-head h2 .y{color:var(--navy);background:var(--gold);padding:0 8px;border-radius:6px}
+
+.progress-chip{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 16px 8px 8px;background:var(--surface);border:1px solid var(--line);border-radius:100px;font-size:12.5px;color:var(--ink-soft);box-shadow:var(--shadow-sm)}
+.progress-ring{position:relative;width:30px;height:30px}
+.progress-ring svg{width:30px;height:30px;transform:rotate(-90deg)}
+.progress-ring circle{fill:none;stroke-width:3}
+.progress-ring .pr-bg{stroke:var(--line)}
+.progress-ring .pr-fg{stroke:var(--gold-deep);stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:97.4;transition:stroke-dashoffset .5s var(--ease)}
+.progress-ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:var(--navy)}
+
+.search-row{display:flex;gap:10px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-box input{width:100%;padding:12px 18px 12px 42px;border-radius:100px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;color:var(--navy);font-family:"Inter"}
+.search-box input:focus{outline:none;border-color:var(--gold-deep)}
+.search-box svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--mute);fill:none;stroke-width:2}
+.search-empty{display:none;padding:20px;text-align:center;color:var(--mute);font-size:13.5px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;align-items:stretch;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.duty{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px 20px;cursor:pointer;text-align:left;font:inherit;color:inherit;opacity:0;animation:cardIn .5s var(--ease) forwards;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);display:flex;flex-direction:column;width:100%;height:100%}
+@keyframes cardIn{to{opacity:1}}
+.duty:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow-md);border-color:var(--gold)}
+.duty:active{transform:translateY(-2px) scale(.99)}
+.duty:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.duty .num{font-family:"Archivo";font-size:13px;color:var(--mute);font-weight:800}
+.duty .ico{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;margin:14px 0 14px;transition:background .3s var(--ease),transform .3s var(--ease)}
+.duty:hover .ico{background:var(--gold);transform:rotate(-6deg) scale(1.06)}
+.duty .ico svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.duty h3{font-family:"Archivo";font-weight:800;font-size:17px;line-height:1.25;flex:1;color:var(--navy)}
+.duty .meta{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700}
+.badge{padding:4px 9px;border-radius:100px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--navy);color:var(--gold)}
+.duty .open{margin-left:auto;color:var(--mute);font-size:12px;display:flex;align-items:center;gap:5px}
+.duty .open svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s var(--ease)}
+.duty:hover .open svg{transform:translateX(3px)}
+
+/* ---------- DUTY DETAIL ---------- */
+.detail{padding:90px 0 100px;background:var(--navy);color:#fff}
+.detail .eyebrow{color:var(--gold)}
+.detail-head h2{font-family:"Archivo";font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;max-width:660px;margin-top:8px}
+.detail-head h2 .accent{color:var(--gold)}
+.detail .lead{color:rgba(255,255,255,.7);font-size:15px;max-width:600px;margin:16px 0 6px}
+.detail .hint{display:inline-flex;align-items:center;gap:8px;margin:24px 0 22px;padding:8px 14px;border:1px solid rgba(255,255,255,.18);border-radius:100px;font-size:12px;color:rgba(255,255,255,.75)}
+.detail .hint .pulse{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+.contextual-help{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding:14px 18px;background:rgba(255,255,255,.08);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border-dark);border-radius:14px;flex-wrap:wrap}
+.contextual-help p{font-size:12.5px;color:rgba(255,255,255,.75);flex:1;min-width:180px}
+.contextual-help a{font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+.subgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;align-items:stretch;gap:14px}
+@media(max-width:860px){.subgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.subgrid{grid-template-columns:1fr}}
+.sub{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:20px 18px 18px;cursor:pointer;transition:transform .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease);text-align:left;font:inherit;color:#fff;display:flex;flex-direction:column;width:100%;height:100%;opacity:0;animation:cardIn .45s var(--ease) forwards}
+.sub:hover{transform:translateY(-6px) scale(1.01);background:#fff;color:var(--navy);border-color:#fff;box-shadow:var(--shadow-md)}
+.sub .sico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(255,201,0,.18);margin-bottom:14px;transition:background .3s var(--ease)}
+.sub:hover .sico{background:var(--gold)}
+.sub .sico svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sub:hover .sico svg{stroke:var(--navy)}
+.sub .skicker{font-family:"Inter";font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.sub:hover .skicker{color:var(--navy)}
+.sub h4{font-family:"Archivo";font-weight:800;font-size:18px;letter-spacing:-.01em;color:#fff;transition:color .3s var(--ease)}
+.sub:hover h4{color:var(--navy)}
+.sub .stag{margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.55);transition:color .3s var(--ease)}
+.sub:hover .stag{color:var(--ink-soft)}
+.sub .urgency{position:absolute;top:16px;right:16px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px}
+.sub .urgency.now{background:var(--gold);color:var(--navy)}
+.sub .urgency.ref{background:rgba(255,255,255,.14);color:rgba(255,255,255,.85)}
+.sub .readmark{position:absolute;bottom:16px;right:16px;font-size:10.5px;color:#1f8a4c;font-weight:800;display:none;align-items:center;gap:4px}
+.sub.is-read .readmark{display:flex}
+
+/* ---------- MODAL ---------- */
+.modal-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(15,36,81,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease);padding:18px}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal-window{width:min(1140px,100%);max-height:94vh;background:#fff;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;transform:translateY(22px) scale(.98);opacity:0;transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.modal-overlay.open .modal-window{transform:none;opacity:1}
+
+.modal-breadcrumb{display:flex;align-items:center;gap:8px;padding:12px 20px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-soft);flex-wrap:wrap}
+.modal-breadcrumb a{font-weight:800;color:var(--navy)}
+.modal-breadcrumb .sep{color:var(--mute)}
+
+.modal-head{position:relative;flex-shrink:0;padding:26px 70px 22px 40px;background:var(--navy);color:#fff}
+.modal-head .mk{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.modal-head .mico{width:40px;height:40px;border-radius:11px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.modal-head .mico svg{width:21px;height:21px;stroke:var(--navy);fill:none;stroke-width:1.8}
+.modal-head .meyebrow{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.modal-head h2{font-family:"Archivo";font-weight:900;font-size:clamp(20px,2.6vw,27px);letter-spacing:-.02em;line-height:1.15}
+.modal-head .mlead{margin-top:8px;color:rgba(255,255,255,.62);font-size:13.5px;max-width:560px}
+.modal-close{position:absolute;top:18px;right:18px;z-index:5;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s var(--ease),transform .2s var(--ease)}
+.modal-close:hover{background:var(--gold);color:var(--navy);transform:rotate(90deg)}
+
+.modal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.modal-nav button{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:100px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.modal-nav button:hover{border-color:var(--gold-deep);background:var(--gold-soft)}
+.modal-nav button svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.modal-nav .center-label{font-size:11.5px;color:var(--mute);font-weight:700;text-align:center}
+
+.modal-body{overflow-y:auto;padding:30px 40px 40px;flex:1}
+.m-section{margin-bottom:26px}
+.m-section:last-child{margin-bottom:4px}
+.m-section .m-kicker{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.m-section .m-kicker .ln{width:16px;height:2px;background:var(--gold);border-radius:2px}
+.m-section p.m-text{font-size:14.5px;color:var(--ink-soft);max-width:740px}
+.m-section p.m-text b{color:var(--navy);font-weight:700}
+
+.signs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.signs-grid{grid-template-columns:1fr}}
+.sign-card{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.sign-card .sn{font-family:"Archivo";font-weight:900;font-size:13px;color:var(--navy);background:var(--gold);width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sign-card p{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+.moves-list{display:flex;flex-direction:column;gap:8px}
+.move-row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.move-row .mn{font-family:"Archivo";font-weight:900;font-size:12px;color:var(--navy);background:var(--gold-soft);border:1px solid var(--gold);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.move-row p{font-size:13.5px;color:var(--ink-soft)}
+.move-row p b{color:var(--navy);font-weight:700}
+
+.coin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(max-width:700px){.coin-grid{grid-template-columns:repeat(2,1fr)}}
+.coin-card{background:var(--navy);color:#fff;border-radius:12px;padding:15px 13px}
+.coin-card .cl{font-family:"Archivo";font-size:24px;color:var(--gold);font-weight:900;line-height:1}
+.coin-card h5{font-family:"Archivo";font-weight:800;font-size:12.5px;margin:8px 0 5px}
+.coin-card p{font-size:11px;color:rgba(255,255,255,.6);line-height:1.5}
+.coin-card .ex{display:block;margin-top:6px;font-size:10.5px;font-style:italic;color:rgba(255,201,0,.85)}
+
+details.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;font-family:"Archivo";font-weight:800;font-size:13px;color:var(--navy)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .chev{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s var(--ease)}
+details.acc[open] summary .chev{transform:rotate(45deg)}
+details.acc .acc-body{padding:0 16px 16px}
+
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.dd-grid{grid-template-columns:1fr}}
+.dd-col h4{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.dd-col.do h4{color:#1f8a4c}
+.dd-col.dont h4{color:var(--coral)}
+.dd-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.dd-col li{font-size:13px;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.dd-col li .ic{flex-shrink:0;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;margin-top:2px;color:#fff;font-weight:800}
+.dd-col.do li .ic{background:#1f8a4c}
+.dd-col.dont li .ic{background:var(--coral)}
+
+.rhythm-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rhythm-table th{text-align:left;background:var(--navy);color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:10px 13px}
+.rhythm-table td{padding:11px 13px;border-top:1px solid var(--line);color:var(--ink-soft)}
+.rhythm-table tr:nth-child(even) td{background:var(--surface-2)}
+.rhythm-table .time{color:var(--gold-deep);font-weight:700;white-space:nowrap}
+
+.check-list{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:center;gap:11px;padding:12px 15px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--surface)}
+.check-item:hover{background:var(--surface-2)}
+.check-item input{appearance:none;width:18px;height:18px;border-radius:6px;border:2px solid var(--line);flex-shrink:0;cursor:pointer;position:relative}
+.check-item input:checked{background:var(--gold);border-color:var(--gold-deep)}
+.check-item input:checked::after{content:"";position:absolute;left:4px;top:0;width:5px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.check-item span{font-size:13.5px;color:var(--ink-soft)}
+.check-item.checked span{color:var(--mute);text-decoration:line-through}
+
+.story-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+.story-card .stitle{display:flex;align-items:flex-start;gap:11px;margin-bottom:6px}
+.story-card .sn2{font-family:"Archivo";font-weight:900;font-size:13px;color:var(--navy);background:var(--gold);min-width:28px;height:28px;padding:0 7px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.story-card .stitle h4{font-family:"Archivo";font-weight:800;font-size:16px;line-height:1.3;color:var(--navy)}
+.story-card .premise{font-size:13px;color:var(--ink-soft);font-style:italic;margin:4px 0 14px 39px;line-height:1.55}
+.lens-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-left:39px}
+@media(max-width:640px){.lens-grid{grid-template-columns:1fr;margin-left:0}.story-card .premise{margin-left:0}}
+.lens-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px}
+.lens-box h5{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.lens-box.way h5{color:#1f8a4c}
+.lens-box.not h5{color:var(--coral)}
+.lens-box.move h5{color:var(--navy)}
+.lens-box ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.lens-box li{font-size:12px;color:var(--ink-soft);padding-left:12px;position:relative;line-height:1.5}
+.lens-box li::before{content:"·";position:absolute;left:3px;top:-2px;font-weight:900;color:var(--mute);font-size:15px}
+.lens-box.move{grid-column:1/-1;background:var(--navy);color:#fff}
+.lens-box.move h5{color:var(--gold)}
+.lens-box.move p{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.55}
+
+.dilemma-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+.dilemma-card .stitle{display:flex;align-items:flex-start;gap:11px;margin-bottom:5px}
+.dilemma-card .premise{font-size:13px;color:var(--ink-soft);margin:4px 0 14px 39px;line-height:1.55}
+@media(max-width:640px){.dilemma-card .premise{margin-left:0}}
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-left:39px}
+@media(max-width:760px){.opt-grid{grid-template-columns:1fr;margin-left:0}}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px;position:relative}
+.opt .lt{font-family:"Archivo";font-weight:900;font-size:17px;color:var(--mute);margin-bottom:5px}
+.opt h6{font-family:"Archivo";font-weight:800;font-size:13px;margin-bottom:5px;line-height:1.3;color:var(--navy)}
+.opt p{font-size:12px;color:var(--ink-soft);line-height:1.5}
+.opt.best{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt.best .lt{color:var(--gold)}
+.opt.best h6{color:#fff}
+.opt.best p{color:rgba(255,255,255,.8)}
+.opt.best::after{content:"★ BETTER";position:absolute;top:-9px;right:9px;font-size:9px;font-weight:800;letter-spacing:.08em;background:var(--gold);color:var(--navy);padding:3px 7px;border-radius:6px}
+.better-note{margin:13px 0 0 39px;padding:11px 13px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.better-note b{color:var(--navy);font-weight:700}
+.how-line{margin:9px 0 0 39px;font-size:12px;color:var(--mute);font-style:italic}
+@media(max-width:640px){.better-note,.how-line{margin-left:0}}
+
+.pb-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:12px}
+.pb-card .premise{font-size:13px;color:var(--ink-soft);font-style:italic;margin:4px 0 14px 39px;line-height:1.55}
+@media(max-width:640px){.pb-card .premise{margin-left:0}}
+.pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-left:39px}
+@media(max-width:760px){.pb-grid{grid-template-columns:1fr;margin-left:0}}
+.pb-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px}
+.pb-col h6{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:9px}
+.pb-col ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.pb-col li{font-size:12px;color:var(--ink-soft);padding-left:13px;position:relative;line-height:1.5}
+.pb-col li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--gold-deep);font-weight:900}
+.watch-line{margin:13px 0 0 39px;font-size:11.5px;color:var(--mute);background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:9px 11px}
+.watch-line b{color:var(--navy);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:10px}
+@media(max-width:640px){.watch-line{margin-left:0}}
+
+.shared-block{background:var(--navy);color:#fff;border-radius:14px;padding:20px;margin-top:16px}
+.shared-block h4{font-family:"Archivo";font-weight:800;font-size:15px;color:var(--gold);margin-bottom:10px}
+.shared-block p{font-size:13px;color:rgba(255,255,255,.78);line-height:1.6}
+
+.modal-foot{flex-shrink:0;padding:14px 40px;border-top:1px solid var(--line);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-foot .ftxt{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.modal-foot label.readtoggle{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px;color:var(--ink-soft)}
+.modal-foot label.readtoggle input{width:16px;height:16px}
+.modal-foot button.donebtn{font-family:"Archivo";font-weight:800;font-size:13px;background:var(--navy);color:var(--gold);border:none;border-radius:100px;padding:10px 20px;cursor:pointer;transition:transform .2s var(--ease)}
+.modal-foot button.donebtn:hover{background:#000;transform:translateY(-1px)}
+
+footer{background:var(--surface);padding:56px 0 60px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.tags{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.tag{font-family:"Archivo";font-weight:800;font-size:12.5px;color:var(--navy);background:var(--gold);padding:6px 13px;border-radius:8px}
+footer .speak{font-size:13.5px;color:var(--mute)}
+footer .speak a{color:var(--navy);font-weight:700;border-bottom:2px solid var(--gold)}
+footer .fbrand{font-family:"Archivo";font-size:22px;font-weight:900;color:var(--navy)}
+footer .rapidolink{font-size:12.5px;color:var(--mute)}
+footer .rapidolink a{color:var(--navy);font-weight:800}
+
+/* Floating Help Bubble & AI Bot */
+.help-bubble{position:fixed;bottom:22px;right:22px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;font-family:"Archivo",sans-serif}
+.help-fab{position:relative;width:54px;height:54px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(15,36,81,.28);cursor:pointer;border:none;transition:transform .2s var(--ease)}
+.help-fab::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gold);opacity:.55;animation:fabPulse 2.6s var(--ease) infinite}
+.help-fab:hover{transform:scale(1.08) rotate(-4deg)}
+.help-fab:active{transform:scale(.96)}
+@keyframes fabPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.14);opacity:.15}}
+@media(prefers-reduced-motion:reduce){.help-fab::after{animation:none}}
+.help-fab svg{width:26px;height:26px}
+.help-card{position:absolute;bottom:64px;right:0;width:290px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;box-shadow:var(--shadow-md);opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.help-card.open{opacity:1;visibility:visible;transform:none}
+.help-card .hk{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.help-card h5{font-family:"Archivo";font-weight:800;font-size:17px;margin-bottom:8px;color:var(--navy)}
+.help-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-bottom:12px}
+
+.ai-bot-teaser {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.ai-bot-teaser span.tag {
+  font-size: 9px;
+  font-weight: 800;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+  text-transform: uppercase;
+}
+
+.help-card a.slack-link{display:flex;align-items:center;gap:9px;padding:9px 13px;background:var(--navy);color:var(--gold);border-radius:10px;font-size:12.5px;font-weight:700}
+.help-card .closebubble{position:absolute;top:9px;right:9px;width:22px;height:22px;border:none;background:var(--surface-2);border-radius:6px;cursor:pointer;color:var(--mute);font-size:11px}
+
+.impulse-cta{display:none;align-items:center;justify-content:space-between;gap:18px;margin:22px 0;padding:18px 20px;background:var(--gold);color:var(--navy);border-radius:16px;box-shadow:var(--shadow-sm)}
+.impulse-cta.show{display:flex}
+.impulse-copy{display:flex;align-items:flex-start;gap:13px}
+.impulse-icon{width:38px;height:38px;border-radius:11px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.impulse-cta h3{font-family:"Archivo";font-weight:800;font-size:16.5px;margin-bottom:4px}
+.impulse-cta p{font-size:13px;color:var(--ink-soft)}
+.impulse-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:100px;background:var(--navy);color:var(--gold);font-family:"Archivo";font-weight:800;font-size:12.5px}
+@media(max-width:700px){.impulse-cta{flex-direction:column;align-items:flex-start}.impulse-btn{width:100%;justify-content:center}}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<nav id="nav">
+  <a class="brand" href="#hero">Project Oxygen <span class="o2-badge">O2</span></a>
+  <div class="navlinks">
+    <a href="#why">Why This Exists</a>
+    <a href="#duties">The 6 Duties</a>
+    <a href="#footer">Speak Up</a>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Rapido · A Manager Enablement Program · Also called <span style="color:var(--gold-deep);font-weight:800">O2</span></div>
+    
+    <!-- Title: Project in Dark Blue, Oxygen in Yellow -->
+    <h1><span class="title-project">Project </span><span class="title-oxygen">Oxygen</span><span class="under"></span></h1>
+    <p class="sub">A practical playbook for what great management looks like at Rapido, day to day.</p>
+
+    <!-- RAPIDO CONNECTING THE CITY Artwork (Right below the header title!) -->
+    <div class="hero-art-box">
+      <img src="rapido_connecting_city.png" alt="Rapido Connecting The City Artwork">
+    </div>
+
+    <div class="hero-why">
+      <div class="hd-tag">Why Project Oxygen exists</div>
+      <p>People rarely leave a company — they leave a manager. <b>Project Oxygen exists because manager behaviour is the single biggest lever Rapido has</b> for whether people stay, grow, and do their best work here.</p>
+      <p>It isn't a policy document. It's a shared, practical answer to one question every manager asks at some point: <b>"What does 'doing this well' actually look like, in this exact moment?"</b></p>
+    </div>
+  </div>
+</header>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:14px">The Thinking Behind It</div>
+    <h2>Built around <span style="border-bottom:5px solid var(--gold)">six things</span> a manager owns.</h2>
+    <p style="color:var(--ink-soft);font-size:15px;max-width:640px">Not everything about being a manager — just the handful of moments that quietly decide whether people stay, grow, and do their best work. Everything else in this toolkit exists to support these six.</p>
+    
+    <div class="deck-divider"></div>
+
+    <div class="why-grid">
+      <div class="why-card"><div class="wn">01</div><h3>People-first, not process-first</h3><p>Every duty starts from a real moment — a new joiner, a missed deadline, a resignation — not a policy clause.</p></div>
+      <div class="why-card"><div class="wn">02</div><h3>Built from what actually happens here</h3><p>The stories and dilemmas are drawn from real situations Rapido managers face, not hypotheticals.</p></div>
+      <div class="why-card"><div class="wn">03</div><h3>Made to be used in the moment</h3><p>Short enough to open right before a hard conversation, not just read once and filed away.</p></div>
+    </div>
+
+    <!-- AI Bot Integration Card -->
+    <div class="ai-bot-card">
+      <div class="ai-bot-left">
+        <div class="ai-bot-icon">🤖</div>
+        <div class="ai-bot-text">
+          <h4>AI Bot</h4>
+          <p>An intelligent assistant coming soon to help you navigate tough conversations, practice 1:1 scenarios, and get instant guidance on the 6 duties.</p>
+        </div>
+      </div>
+      <div class="ai-bot-badge">
+        <span class="dot"></span>
+        Coming Soon
+      </div>
+    </div>
+
+    <!-- Across Cities · Across Functions · Across Teams Image Card -->
+    <div class="cities-art-card">
+      <img src="rapido_cities_teams.jpg" alt="Rapido Teams Across Cities, Functions & Teams">
+      <div class="cities-art-bar">
+        <span>Across Cities · Across Functions · Across Teams</span>
+        <span style="color:var(--gold-deep)">#WinningAtRapido</span>
+      </div>
+    </div>
+
+    <p class="toolkit-intro">Each duty has three short parts:</p>
+    <div class="toolkit-grid" id="toolkitGrid">
+      <div class="toolkit-card"><span class="toolkit-num">01</span><h3>Starter Pack</h3><p>What the duty means, in plain terms — read this first.</p></div>
+      <div class="toolkit-card"><span class="toolkit-num">02</span><h3>Real Stories</h3><p>Two real moments, examined both ways.</p></div>
+      <div class="toolkit-card"><span class="toolkit-num">03</span><h3>Tough Calls &amp; Do This</h3><p>Dilemmas with a recommended path, plus a moment-of playbook.</p></div>
+    </div>
+
+    <div class="media-frame" id="mediaFrame">
+      <div class="mf-icon"><svg viewBox="0 0 24 24"><path d="M4 7l4-4h8l4 4M4 7v13h16V7M4 7h16M9 12h6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p><b>Add a real photo or short video here</b> — a team moment, a manager 1:1, or a short welcome clip works well. Drag a file in, or choose one from your device.</p>
+      <button class="mf-btn" type="button" id="mfChooseBtn">Choose photo or video</button>
+      <input type="file" id="mfFileInput" accept="image/*,video/*" style="display:none">
+    </div>
+  </div>
+</section>
+
+<section class="duties" id="duties">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The Framework</div>
+      <h2>Six <span class="y">duties</span> of a great manager.</h2>
+      <p>Search, or tap a card to open its toolkit.</p>
+      <div class="progress-chip" id="progressChip">
+        <div class="progress-ring"><svg viewBox="0 0 36 36"><circle class="pr-bg" cx="18" cy="18" r="15.5"/><circle class="pr-fg" id="prFg" cx="18" cy="18" r="15.5"/></svg><span id="prText">0</span></div>
+        <span><b id="prCount">0</b> of 24 booklets read</span>
+      </div>
+    </div>
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="dutySearch" placeholder="Search duties — e.g. 'exit', 'feedback', 'growth'…" autocomplete="off">
+      </div>
+    </div>
+    <div class="grid" id="dutyGrid"></div>
+    <p class="search-empty" id="searchEmpty">No duty matches that search — try a different word.</p>
+  </div>
+</section>
+
+<section class="detail" id="detail">
+  <div class="wrap">
+    <div class="eyebrow" id="detailKicker">Duty 01</div>
+    <div class="detail-head"><h2 id="detailTitle"></h2></div>
+    <p class="lead" id="detailLead"></p>
+
+    <div class="impulse-cta" id="impulseCta">
+      <div class="impulse-copy">
+        <div class="impulse-icon">✦</div>
+        <div><h3>Seen great work? Recognize it now.</h3><p>Appreciate a teammate on Impulse.</p></div>
+      </div>
+      <a class="impulse-btn" href="https://rapido.xoxoday.com/home/dashboard" target="_blank" rel="noopener">Recognize on Impulse →</a>
+    </div>
+
+    <div class="contextual-help">
+      <p>Something about this duty unclear? You don't have to guess.</p>
+      <a href="mailto:speakup@rapido.bike">Speak Up: speakup@rapido.bike</a>
+      <a href="https://slack.com/app_redirect?team=T0EKHQHK2&app=A0AGHRNJF6U" target="_blank" rel="noopener">Ask on Slack →</a>
+    </div>
+
+    <div class="hint"><span class="pulse"></span> Tap any card — use the arrows inside to move between booklets and duties</div>
+    <div class="subgrid" id="subgrid"></div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="fbrand">Project Oxygen</div>
+    <div class="tags">
+      <span class="tag">#JourneyToGreatManagers</span>
+      <span class="tag">#WinningAtRapido</span>
+    </div>
+    <p class="speak">Something on your mind? Reach us at <a href="mailto:speakup@rapido.bike">speakup@rapido.bike</a></p>
+    <p class="rapidolink">Part of Rapido · <a href="https://rapido.bike" target="_blank" rel="noopener">rapido.bike ↗</a></p>
+  </div>
+</footer>
+
+<div class="help-bubble" id="helpBubble">
+  <div class="help-card" id="helpCard" role="dialog" aria-label="Help">
+    <button class="closebubble" id="closeBubble" aria-label="Close">✕</button>
+    <div class="hk">Need help?</div>
+    <h5>AI Bot</h5>
+    
+    <div class="ai-bot-teaser">
+      <span>🤖 AI Bot</span>
+      <span class="tag">Coming Soon</span>
+    </div>
+    <p>An intelligent assistant coming soon to help you navigate tough conversations, practice 1:1 scenarios, and get instant guidance on the 6 duties.</p>
+    <a class="slack-link" href="https://slack.com/app_redirect?team=T0EKHQHK2&app=A0AGHRNJF6U" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M5 15a2 2 0 1 0 0-4h2v4H5zm5 5a2 2 0 1 0 4 0v-2h-4v2zm5-15a2 2 0 1 0-4 0v2h4V5zM9 9V5a2 2 0 1 0-4 0h4zm10 0a2 2 0 1 0 0 4h-2V9h2zm-5-5a2 2 0 1 0-4 0v2h4V4zm0 11v4a2 2 0 1 0 4 0h-4zM5 9a2 2 0 0 0 0 4h4V9H5z"/></svg>
+      Open Slack →
+    </a>
+  </div>
+  <button class="help-fab" id="helpFab" aria-label="Open help assistant">
+    <svg viewBox="0 0 48 48" fill="none">
+      <line x1="24" y1="6" x2="24" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="24" cy="4.5" r="2.6" fill="currentColor"/>
+      <rect x="8" y="12" width="32" height="26" rx="10" fill="currentColor"/>
+      <rect x="13" y="18" width="22" height="14" rx="7" fill="var(--navy)"/>
+      <circle cx="19.5" cy="25" r="2.6" fill="currentColor"/>
+      <circle cx="28.5" cy="25" r="2.6" fill="currentColor"/>
+      <rect x="3" y="21" width="4" height="8" rx="2" fill="currentColor"/>
+      <rect x="41" y="21" width="4" height="8" rx="2" fill="currentColor"/>
+    </svg>
+  </button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal-window">
+    <div class="modal-breadcrumb">
+      <a href="#duties" id="backToDuties">← All duties</a>
+      <span class="sep">/</span>
+      <span id="crumbDuty"></span>
+      <span class="sep">/</span>
+      <span id="crumbBooklet"></span>
+    </div>
+    <div class="modal-head">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+      <div class="mk">
+        <span class="mico" id="modalIcon"></span>
+        <span class="meyebrow" id="modalEyebrow"></span>
+      </div>
+      <h2 id="modalTitle"></h2>
+      <p class="mlead" id="modalLead"></p>
+    </div>
+    <div class="modal-nav">
+      <button id="prevBooklet"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Prev booklet</button>
+      <span class="center-label" id="navCenterLabel"></span>
+      <button id="nextBooklet">Next booklet <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <label class="readtoggle"><input type="checkbox" id="readCheckbox"><span>Mark this booklet as read</span></label>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="prevDuty" title="Previous duty" style="background:none;border:1px solid var(--line);border-radius:100px;padding:8px 12px;font-size:12px;cursor:pointer;color:var(--ink-soft)">← Prev duty</button>
+        <button id="nextDuty" title="Next duty" style="background:none;border:1px solid var(--line);border-radius:100px;padding:8px 12px;font-size:12px;cursor:pointer;color:var(--ink-soft)">Next duty →</button>
+        <button class="donebtn" id="modalDoneBtn">Done · Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const I = {
+  foundation:'<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/>',
+  gauge:'<path d="M3 18a9 9 0 0 1 18 0"/><path d="M12 18l5-5"/><circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none"/>',
+  growth:'<path d="M4 20s2-9 8-9 8 9 8 9"/><path d="M12 11V4"/><path d="M12 6c0-2 2-3 4-3 0 2-2 3-4 3z"/>',
+  star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.9 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+  door:'<path d="M9 21V4a1 1 0 0 1 1-1h7v18M9 21H5M17 21h2M13 12h.01"/>',
+  rocket:'<path d="M12 3c3 1 5 4 5 8l-1.5 3h-7L7 11c0-4 2-7 5-8z"/><circle cx="12" cy="9" r="1.6"/><path d="M9.5 16l-2 4 3-1M14.5 16l2 4-3-1"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/>',
+  scales:'<path d="M12 4v16M7 20h10"/><path d="M12 6l6 2-2 5a3 3 0 0 1-6 0l2-5z"/><path d="M6 8l6-2 6 2"/>',
+  bolt:'<path d="M13 3L5 13h5l-1 8 8-10h-5z"/>',
+};
+function svg(p){return '<svg viewBox="0 0 24 24">'+p+'</svg>';}
+
+/* ---------- CONDENSED DATA ---------- */
+const DATA = {
+  d1:{
+    meaning:'Belonging means people feel <b>seen, included, safe, and trusted</b> — built in everyday moments, not big events.',
+    signs:['I feel seen and included, not just measured on output.','I feel safe to flag mistakes or ask for help.','I feel trusted with real responsibility.'],
+    moves:[{t:'Personal welcome',d:'Walk new joiners in on Day 1. Make the introductions yourself.'},{t:"Ask, don\u2019t audit",d:"Open 1:1s with \u2018What\u2019s stuck or confusing?\u2019 before status."},{t:'Notice the quiet ones',d:"Pull in the person who hasn\u2019t spoken."}],
+    dos:['Welcome new joiners personally','Protect weekly 1:1s','Notice who\u2019s gone quiet','Repair trust after a setback'],
+    donts:['Leave new joiners to figure it out alone','Skip 1:1s when busy','Assume silence means \u2018all is fine\u2019','Punish people for flagging problems early'],
+    rhythm:[{d:'MON',m:'Name one specific win — by person, by name.',t:'5 min'},{d:'WED',m:'Check in personally on your newest joiner.',t:'10 min'},{d:'FRI',m:'Reflect: who showed up, who pulled back?',t:'10 min'}],
+    checks:['Did I notice who went quiet this week?','Did I include the newest joiner in a real conversation?','Did I protect a 1:1 instead of rescheduling it?'],
+    stories:[
+      {n:'01',title:'Day 1 sets the tone',premise:"A new joiner\u2019s first hour decides if they feel welcome or lost.",
+        way:['Welcome personally','Introduce them to the team','Check in beyond just tasks'],
+        not:['"Settle in, we\u2019ll catch up later"','Leave them to find their own way','Wait till the monthly review to check in'],
+        move:'Block 30 minutes for Day 1. Make the introductions yourself.'},
+      {n:'02',title:"When someone says \u2018I\u2019m stuck\u2019",premise:'The next 30 seconds decide if problems get flagged early or hidden.',
+        way:['"Got it \u2014 let me sit with you"','Connect them to someone who\u2019s solved this before','Say \u2018glad you flagged it now\u2019'],
+        not:['React with frustration','"You should know this by now"','Walk away mid-question'],
+        move:'Pause before reacting. Your first response sets the team\u2019s rule.'}
+    ],
+    shared_stories:'Belonging is built in small moments. <b>The first response sets the rule</b> \u2014 choose curiosity over judgment.',
+    dilemmas:[
+      {n:'01',title:'The star who cuts people off',premise:'Your top performer dominates meetings; two teammates have gone quiet.',
+        opts:[{l:'A',h:'Manage around it',p:'Coach the quiet ones to speak up.'},{l:'B',h:'Address privately',p:'Give specific feedback, set a clear bar.',best:true},{l:'C',h:'Restructure meetings',p:'Use go-arounds so everyone speaks.'}],
+        better:'Option B \u2014 direct, private feedback protects both the performer and the team.',
+        how:'Private 1:1 within 48 hours · Agree on one change, check in in two weeks'},
+      {n:'02',title:'The inherited outsider',premise:"You\u2019ve taken over a team where one person is quietly excluded.",
+        opts:[{l:'A',h:'Observe first',p:'Wait 90 days before acting.'},{l:'B',h:'Act fast',p:'New manager, new norms \u2014 move in 30 days.'},{l:'C',h:'Ask her first',p:'Let her shape what changes.',best:true}],
+        better:'Option C \u2014 respects her agency instead of deciding for her.',
+        how:'1:1 in week 1 · Make one visible shift by week 2'}
+    ],
+    shared_dilemmas:'The hardest part is the first sentence. <b>Speed rarely helps when belonging is the real question.</b>',
+    playbooks:[
+      {n:'01',title:'A new joiner starts Monday',premise:'Day 1 decides if the first week feels like a welcome or a test.',
+        ten:['Block 30 mins for Day 1','Message their buddy','Send a personal welcome note'],
+        week:['Introduce them to the team','Brief their buddy','Check in daily, briefly'],
+        month:["Day-30: what\u2019s working, what\u2019s not?",'Co-author their 30-day goals'],
+        watch:'Eats lunch alone in week 1 · Asks no questions by week 3'},
+      {n:'02',title:'Someone said "I feel left out"',premise:"The next 60 seconds decide if they\u2019ll ever say it again.",
+        ten:['Don\u2019t get defensive','"Thank you for telling me"','Listen without interrupting'],
+        week:['Write down what you heard','Make one visible shift'],
+        month:['Audit who\u2019s in the room for key decisions','Check in: has anything changed?'],
+        watch:'Others hint at the same thing · They go quiet after raising it'}
+    ],
+    shared_playbooks:'Belonging breaks slowly and visibly. <b>Act on small signals early</b> \u2014 48 hours says they matter.'
+  },
+  d2:{
+    meaning:"Clarity is the manager\u2019s job. When the team is confused or chasing the wrong thing, <b>that\u2019s on the manager</b> \u2014 not the team.",
+    signs:["I know exactly what\u2019s expected of me.",'I know my top 3 priorities.',"I get feedback regularly, not just at review time."],
+    moves:[{t:'Write it down',d:'Verbal goals are guesses \u2014 send the brief in writing.'},{t:'Name the top three',d:'Everyone should be able to recite their top 3 priorities.'},{t:'Unblock fast',d:"If someone\u2019s stuck over 48 hours, that\u2019s on you."}],
+    dos:['Write down goals and success criteria','Set explicit top-3 priorities','Make trade-offs visible','Remove blockers within 48 hours'],
+    donts:["Say \u2018use your judgment\u2019 with no context",'Give vague deadlines like \u2018soon\u2019','Add priorities without dropping others','Save feedback for the review'],
+    rhythm:[{d:'MON',m:'Re-confirm the top 3 priorities. In writing.',t:'10 min'},{d:'WED',m:'Mid-week status: on track, at risk, blocked.',t:'15 min'},{d:'FRI',m:'Reflect: what got done, what got dropped, why.',t:'10 min'}],
+    checks:['Can my team name their top 3 priorities right now?','Has anyone been stuck over 48 hours?','Did I give feedback this week, not just at review time?'],
+    stories:[
+      {n:'01',title:'The vague brief',premise:"\u2018Make the product better\u2019 gets interpreted five different ways.",
+        way:['Write the brief \u2014 outcome, criteria, deadline','Share an example of what good looks like','Check in mid-week before too much is built'],
+        not:['Set the goal only verbally','Assume everyone heard the same thing','Critique only at the very end'],
+        move:'Write today\u2019s brief in 5 lines and send it.'},
+      {n:'02',title:'The shifting priority',premise:"New \u2018must-do\u2019 priorities keep landing \u2014 nothing gets removed.",
+        way:['Push back: "to take this on, X drops"','Make trade-offs visible in writing'],
+        not:['Say yes to everything from above','Pile on without dropping anything'],
+        move:'Name what a new priority displaces \u2014 out loud, every time.'}
+    ],
+    shared_stories:"Clarity is a manager\u2019s deliverable. <b>Write things down and make trade-offs explicit.</b>",
+    dilemmas:[
+      {n:'01',title:'Stretch vs. realistic target',premise:'An aggressive number inspires, but risks demotivation if missed.',
+        opts:[{l:'A',h:'Set the stretch target',p:'Aim high.'},{l:'B',h:'Set the realistic one',p:'Build trust.'},{l:'C',h:'Both, framed differently',p:'Realistic = commit, stretch = aspiration.',best:true}],
+        better:'Option C gives a floor to commit to and a ceiling to chase.',
+        how:'Commit to the realistic number publicly · Celebrate stretch when it\u2019s hit'},
+      {n:'02',title:'Quality vs. deadline',premise:'A feature is half-built and the deadline is tomorrow.',
+        opts:[{l:'A',h:'Ship it, fix later',p:'Hit the date.'},{l:'B',h:'Miss the deadline',p:'Protect quality.'},{l:'C',h:'Ship a clear subset',p:'Redefine done under pressure.',best:true}],
+        better:'Option C honours both \u2014 by shrinking scope, not quality.',
+        how:"Tell leadership exactly what\u2019s in and what\u2019s deferred"}
+    ],
+    shared_dilemmas:"Naming the trade-off out loud is <b>the manager\u2019s job \u2014 not the team\u2019s.</b>",
+    playbooks:[
+      {n:'01',title:'A deadline was missed',premise:'What you do next decides if the next miss gets hidden or flagged early.',
+        ten:['Don\u2019t react \u2014 pause','Ask: "what happened, what do you need?"'],
+        week:['Diagnose: scope, skill, blocker, or priority?','Reset the deadline openly'],
+        month:['Watch for a pattern \u2014 one miss is data, three is a signal'],
+        watch:'They hide the miss until it\u2019s too late'},
+      {n:'02',title:"Team isn\u2019t aligned on priorities",premise:"Everyone\u2019s working on something slightly different.",
+        ten:['Write the top 3 on the board together'],
+        week:['Send a written priority list','Force-rank: top 3, deferred, dropped'],
+        month:['Re-confirm weekly \u2014 drift starts when you stop repeating it'],
+        watch:'Different people give you different answers'}
+    ],
+    shared_playbooks:"If you can\u2019t write the goal down, <b>you don\u2019t have a goal yet.</b>"
+  },
+  d3:{
+    meaning:'Addressing performance well means people clearly see <b>what\u2019s working, what isn\u2019t, and how to improve</b> \u2014 coached early, with real examples.',
+    signs:['I know where I stand, without waiting for review day.','Feedback comes with real examples, not vague comments.','I feel coached, not judged.'],
+    moves:[{t:'Use COIN',d:'Context, Observation, Impact, Next step \u2014 keeps feedback clear.'},{t:'Say it early',d:'Give feedback the week it happens.'},{t:'Close the loop',d:'Check if the change actually happened.'}],
+    coin:[{l:'C',h:'Context',p:'When/where it happened.',ex:'"In this morning\u2019s review..."'},{l:'O',h:'Observation',p:'What happened.',ex:'"You spoke over a teammate."'},{l:'I',h:'Impact',p:'The effect it had.',ex:'"It made it harder for them to speak."'},{l:'N',h:'Next step',p:'What to do differently.',ex:'"Let them finish first next time."'}],
+    dos:['Give feedback with specific examples','Invite self-review before yours','Discuss promotion readiness honestly','Keep rapport separate from the truth'],
+    donts:['Wait for the review to raise issues','Say \u2018do better\u2019 with no specifics','Avoid tough feedback because you like them',"Discuss someone\u2019s performance with peers"],
+    rhythm:[{d:'TUE',m:'Hold one feedback 1:1 using COIN.',t:'30 min'},{d:'WED',m:'Ask for self-review before reviewing the work.',t:'10 min'},{d:'FRI',m:'Review one improvement made this week.',t:'10 min'}],
+    checks:['Did I give feedback early this week?','Did I use a real example, not just a feeling?','Did I follow up on my last piece of feedback?'],
+    stories:[
+      {n:'01',title:'The \u2018or else\u2019 conversation',premise:'Vague threats replace real feedback \u2014 the team starts playing it safe.',
+        way:["Say exactly what\u2019s working and what isn\u2019t",'Use COIN, focus on the work not job security'],
+        not:['Hint at consequences instead of explaining the issue',"Leave people guessing what \u2018good\u2019 means"],
+        move:'Replace any vague warning with one clear, COIN-based piece of feedback this week.'},
+      {n:'02',title:'The meeting outburst',premise:'Raising your voice in front of the team erases the actual message.',
+        way:['Pause \u2014 take it offline if frustrated','Stick to facts: expected, happened, next'],
+        not:['Raise your voice in front of others','Let frustration turn personal'],
+        move:'Decide in advance: any tough conversation happens privately, calmly.'}
+    ],
+    shared_stories:'Clarity and honesty beat fear and silence, <b>every time.</b>',
+    dilemmas:[
+      {n:'01',title:'Kindness vs. honesty',premise:"You don\u2019t want to hurt someone you care about \u2014 so you stay quiet.",
+        opts:[{l:'A',h:'Stay soft, avoid it',p:'Protect feelings.'},{l:'B',h:'Be blunt',p:'Get it over with.'},{l:'C',h:'Be kind and clear',p:'Name it, then the next step.',best:true}],
+        better:'Option C \u2014 clarity with care creates trust, not fear.',
+        how:'Use COIN · Check in within a week'},
+      {n:'02',title:'Promotion hope vs. readiness',premise:"They expect a promotion; you know they\u2019re not ready yet.",
+        opts:[{l:'A',h:'Avoid it',p:'Hope they stop asking.'},{l:'B',h:'Say no, move on',p:'Clear and fast.'},{l:'C',h:'Explain the gap, build a plan',p:'Together.',best:true}],
+        better:'Option C turns disappointment into a real path forward.',
+        how:'Name one specific gap · Build a 60\u201390 day plan'}
+    ],
+    shared_dilemmas:'Honesty without care creates fear. <b>Care without clarity creates confusion.</b>',
+    playbooks:[
+      {n:'01',title:"Someone\u2019s surprised by your feedback",premise:'They thought they were fine \u2014 you have real concerns.',
+        ten:['Acknowledge the surprise','Share the exact examples'],
+        week:['Reset expectations in writing','Agree on one thing to improve'],
+        month:['Make feedback a weekly habit, not a review-time event'],
+        watch:'They say "this is the first time I\u2019m hearing this"'},
+      {n:'02',title:"Effort is high but results aren\u2019t",premise:"They\u2019re trying hard \u2014 the output still isn\u2019t landing.",
+        ten:['Start with curiosity, not judgment'],
+        week:['Pair them with a mentor','Show one real example of strong output'],
+        month:['Track the pattern; escalate support if nothing changes'],
+        watch:"You keep quietly rewriting their work"}
+    ],
+    shared_playbooks:'Say the hard thing early, <b>say it with care, and follow up.</b>'
+  },
+  d4:{
+    meaning:'Career growth means knowing what someone wants to <b>become</b> \u2014 not just what they\u2019re doing this week \u2014 and giving them real chances to build toward it.',
+    signs:['My manager knows what I want to grow into.','I get exposure to real meetings and decisions.','I get to lead, with support close by.'],
+    moves:[{t:'Ask the growth question',d:"\u2018What do you want to learn or grow into next?\u2019"},{t:'Give exposure',d:'Invite them into one meeting that stretches them.'},{t:'Hand over outcomes',d:'Explain why the work matters, not every step.'}],
+    dos:['Talk about career goals, not just this quarter','Give small stretch projects','Include people in key meetings','Give freedom, stay available for support'],
+    donts:['Keep someone on repeat tasks for months','Check every small step after handing work over','Take credit without naming them'],
+    rhythm:[{d:'MON',m:'Ask one direct report about a growth goal.',t:'15 min'},{d:'THU',m:'Hand over one decision, not just one task.',t:'15 min'},{d:'FRI',m:'Ask: "what did you learn this week?"',t:'10 min'}],
+    checks:['Do I know what each person wants to grow into?','Did I give exposure this week, or only tasks?','Did I ask what they learned, not just what they delivered?'],
+    stories:[
+      {n:'01',title:"The manager who couldn\u2019t let go",premise:'Constant step-by-step checking teaches people to stop thinking for themselves.',
+        way:['Explain the end goal, then step back','Set one or two checkpoints, not constant ones'],
+        not:['Review every small step after handing work over','Take work back at the first small issue'],
+        move:"Pick one task you\u2019re handing over \u2014 define the outcome, then let them choose the path."},
+      {n:'02',title:'Left out of the room',premise:'A capable person keeps executing, but never gets context or visibility.',
+        way:['Share templates and context with them','Invite them to observe key meetings'],
+        not:['Keep context only with managers','Assume they\u2019ll learn just by watching'],
+        move:'Invite one team member into an upcoming meeting they could learn from.'}
+    ],
+    shared_stories:"If you can\u2019t name what someone is growing into, <b>you can\u2019t help them get there.</b>",
+    dilemmas:[
+      {n:'01',title:'Growth vs. delivery',premise:"The team\u2019s stretched thin \u2014 growth feels like a luxury.",
+        opts:[{l:'A',h:'Pause growth',p:'Until targets are met.'},{l:'B',h:'Pause delivery',p:'Focus on learning only.'},{l:'C',h:'Build it into the work',p:'One stretch task at a time.',best:true}],
+        better:'Option C \u2014 the best growth usually happens inside real work.',
+        how:'Pick one stretch task · Review what they learned, not just delivered'},
+      {n:'02',title:'Hope vs. honesty',premise:"They want a role that isn\u2019t available, and you\u2019re not sure when it will be.",
+        opts:[{l:'A',h:'Avoid the topic',p:'Hope they stop asking.'},{l:'B',h:'Promise a role',p:"You can\u2019t guarantee."},{l:'C',h:'Be honest, build readiness',p:'Start now.',best:true}],
+        better:"Option C \u2014 never promise what you can\u2019t keep.",
+        how:'Map the skills that role needs · Build a readiness plan together'}
+    ],
+    shared_dilemmas:'Set the outcome, set the boundary, <b>then step back.</b>',
+    playbooks:[
+      {n:'01',title:"Someone\u2019s stuck doing the same work",premise:"They\u2019re delivering fine, but haven\u2019t grown in a while.",
+        ten:["Ask what they\u2019d like to learn"],
+        week:['Give one small stretch assignment'],
+        month:['Rotate responsibilities where you can'],
+        watch:'A good performer looks bored'},
+      {n:'02',title:"You realise you\u2019re micromanaging",premise:"You\u2019re checking every single step of someone\u2019s work.",
+        ten:['Stop and define the actual outcome'],
+        week:['Let them lead one meeting or review'],
+        month:['Judge the outcome, not every step'],
+        watch:'They wait for your approval on everything'}
+    ],
+    shared_playbooks:'The smallest stretch with real support <b>beats the biggest plan with no follow-through.</b>'
+  },
+  d5:{
+    meaning:'Recognizing what matters means noticing both <b>what someone achieved and how</b> \u2014 named clearly, at the right time.',
+    signs:['My effort gets noticed, not just assumed.','Recognition explains the behaviour, not just the result.','My effort is noticed even when the outcome misses.'],
+    moves:[{t:'Name the behaviour',d:'Say exactly what the person did well.'},{t:'Recognize in the moment',d:"Don\u2019t wait for the annual review."},{t:'Balance praise with honesty',d:'Appreciate effort, stay clear on quality.'}],
+    dos:['Call out contributions, big or small','Recognize how work was done, not just the result','Acknowledge effort even when outcomes miss'],
+    donts:["Ignore good work because it was \u2018expected\u2019",'Recognize only the loudest people','Give generic praise with no reason why'],
+    rhythm:[{d:'MON',m:'Start the week by naming one contribution.',t:'5 min'},{d:'WED',m:'Recognize one behind-the-scenes effort.',t:'5 min'},{d:'FRI',m:'Ask: what behaviour should I reinforce?',t:'10 min'}],
+    checks:['Did I recognize someone in the moment this week?','Did I name the actual behaviour and its impact?','Am I only recognizing the most visible people?'],
+    stories:[
+      {n:'01',title:"When the idea didn\u2019t work",premise:'Real effort went in \u2014 the result still missed.',
+        way:['Acknowledge the ownership and intent','Talk through what was learned'],
+        not:['Say "what was the point, if it didn\u2019t work?"','Ignore the effort completely'],
+        move:'Ask for a short note on what was learned, and name one behaviour worth repeating.'},
+      {n:'02',title:'The quiet contributor',premise:"Someone keeps things running, but it never looks like one big visible win.",
+        way:['Notice the behind-the-scenes effort yourself','Call it out in a huddle'],
+        not:["Assume \u2018that\u2019s just their job\u2019",'Recognize only the flashy wins'],
+        move:'In your next huddle, name one quiet contribution that kept things moving.'}
+    ],
+    shared_stories:"Recognition is information \u2014 <b>done well, it tells the team what to repeat.</b>",
+    dilemmas:[
+      {n:'01',title:'Outcome vs. effort',premise:'The result missed, but the ownership and learning were real.',
+        opts:[{l:'A',h:"Don\u2019t recognize at all",p:'Since it failed.'},{l:'B',h:'Praise everything',p:'Ignore the miss.'},{l:'C',h:'Recognize the behaviour',p:'Separate the quality talk.',best:true}],
+        better:'Option C reinforces what to repeat, without ignoring reality.',
+        how:'Name the behaviour · Have a separate conversation on quality'},
+      {n:'02',title:'Public vs. private',premise:"Great work, but they\u2019re uncomfortable being praised publicly.",
+        opts:[{l:'A',h:'Praise publicly anyway',p:'Visibility matters.'},{l:'B',h:'Skip it',p:'Avoid discomfort.'},{l:'C',h:'Ask their preference',p:'Match the setting.',best:true}],
+        better:'Option C \u2014 recognition should feel valued, not put on the spot.',
+        how:'Ask how they like to be appreciated'}
+    ],
+    shared_dilemmas:'Get the behaviour, the impact, and the setting right \u2014 <b>and recognition shapes culture.</b>',
+    playbooks:[
+      {n:'01',title:'A project fails after real effort',premise:"The result didn\u2019t land, but the attempt showed real ownership.",
+        ten:["Don\u2019t dismiss the effort"],
+        week:['Run a short learning review together'],
+        month:['Recognize the improved next attempt'],
+        watch:'People stop suggesting new ideas'},
+      {n:'02',title:'Recognition feels generic',premise:"\u2018Good job\u2019 isn\u2019t landing with people anymore.",
+        ten:["Add the \u2018why\u2019 behind your praise"],
+        week:['Use real examples, vary the setting'],
+        month:['Build a regular recognition habit'],
+        watch:'The same names get praised every time'}
+    ],
+    shared_playbooks:"Every time you name a behaviour, <b>you\u2019re telling the team what good looks like.</b>"
+  },
+  d6:{
+    meaning:'A graceful exit is handled with <b>care and clarity</b> \u2014 thanking people sincerely, planning the handover, and staying human.',
+    signs:['I leave respected, not forgotten.','The handover is clear \u2014 ownership and next steps are planned.','Trust stays intact for everyone watching.'],
+    moves:[{t:'Thank them sincerely',d:'Name their contribution and impact.'},{t:'Plan the transition',d:'Set clear handover timelines and ownership.'},{t:'Stay human',d:"Don\u2019t turn cold after someone resigns."}],
+    dos:['Thank them sincerely','Plan the handover clearly','Ask for honest feedback before they leave'],
+    donts:['React coldly to a resignation','Go quiet during the notice period','Leave tasks and owners unclear'],
+    rhythm:[{d:'MON',m:"Confirm who owns the handover and what\u2019s pending.",t:'20 min'},{d:'WED',m:'Check in on how the person is feeling.',t:'10 min'},{d:'FRI',m:'Acknowledge their contribution, close the week well.',t:'10 min'}],
+    checks:['Did I thank the person sincerely?','Did I create a clear handover plan?','Did I ask for feedback before they left?'],
+    stories:[
+      {n:'01',title:'How a manager reacts',premise:'What you say in the first minute after a resignation can build or break trust.',
+        way:['Thank them for being upfront','Plan the transition together, calmly'],
+        not:['React with guilt or anger','Go distant during the notice period'],
+        move:'Make your first response: "Thank you for telling me \u2014 let\u2019s plan this well together."'},
+      {n:'02',title:'The cold shoulder',premise:"Someone\u2019s still weeks from their last day, but is already being treated as gone.",
+        way:['Keep including them until the actual last day','Give them real, meaningful work to close out'],
+        not:['Remove them from meetings immediately','Treat them as already gone'],
+        move:"Check today: is there anyone serving notice you\u2019ve quietly stopped including?"}
+    ],
+    shared_stories:'Warmth costs nothing. <b>Coldness costs trust.</b>',
+    dilemmas:[
+      {n:'01',title:'Relationship vs. transition',premise:"You\u2019re disappointed about the resignation, but the team still needs a clean handover.",
+        opts:[{l:'A',h:'Withdraw emotionally',p:'Give space.'},{l:'B',h:'Focus only on replacement',p:'Deal with feelings later.'},{l:'C',h:'Acknowledge, then plan',p:'With care.',best:true}],
+        better:'Option C \u2014 someone can leave and still be valued.',
+        how:'Build the handover plan together, stay present'},
+      {n:'02',title:'Speed vs. respect',premise:"You need to backfill fast, but they\u2019re still working their notice.",
+        opts:[{l:'A',h:'Treat them as already gone',p:''},{l:'B',h:'Delay all planning',p:'Out of respect.'},{l:'C',h:'Plan backfill quietly',p:'Respect their contribution too.',best:true}],
+        better:'Option C \u2014 business needs and human respect can coexist.',
+        how:'Keep the leaving person in the loop'}
+    ],
+    shared_dilemmas:"Graceful isn\u2019t the same as soft \u2014 <b>you can be warm, clear, and honest at once.</b>",
+    playbooks:[
+      {n:'01',title:'Someone resigns',premise:'The very first conversation sets the tone for the whole exit.',
+        ten:['Thank them for telling you'],
+        week:['Create a handover tracker together'],
+        month:['Gather their honest feedback'],
+        watch:'The manager turns cold'},
+      {n:'02',title:'Team morale dips after exit news',premise:'Everyone is quietly watching how you handle this goodbye.',
+        ten:['Talk to the team calmly'],
+        week:['Reassure the team about continuity'],
+        month:['Act on the themes from their feedback'],
+        watch:'Rumours start to spread'}
+    ],
+    shared_playbooks:'The first conversation sets the tone. <b>The handover protects the team.</b>'
+  }
+};
+
+const duties = [
+  {n:'01',title:'Build Strong Foundations & Belongingness',icon:'foundation',key:'d1'},
+  {n:'02',title:'Set Clear Expectations & Enable the Team',icon:'target',key:'d2'},
+  {n:'03',title:'Address Performance Effectively',icon:'gauge',key:'d3'},
+  {n:'04',title:'Drive Career Growth Through Development',icon:'growth',key:'d4'},
+  {n:'05',title:'Recognize What Matters',icon:'star',key:'d5'},
+  {n:'06',title:'Power Graceful Exits',icon:'door',key:'d6'}
+];
+
+const subTemplates = [
+  {id:'starter',kicker:'Booklet 01',name:'Starter Pack',icon:'rocket',tag:'What this duty means, in plain terms.',urgency:'now'},
+  {id:'stories',kicker:'Booklet 02',name:'Real Stories',icon:'book',tag:'Two real moments, examined.',urgency:'ref'},
+  {id:'dilemmas',kicker:'Booklet 03',name:'Tough Calls',icon:'scales',tag:'When two reasonable things pull opposite ways.',urgency:'ref'},
+  {id:'playbooks',kicker:'Booklet 04',name:'Do This',icon:'bolt',tag:'Act in the next 10 minutes.',urgency:'ref'}
+];
+
+/* Marquee lines */
+const marqueeLines = [
+  'Belonging is built in small moments.',
+  'Clarity is the manager\u2019s job.',
+  'Fear never improves performance.',
+  'Growth lives inside real work.',
+  'Recognition is information.',
+  'Warmth costs nothing. Coldness costs trust.'
+];
+const track = document.getElementById('marqueeTrack');
+marqueeLines.forEach(t=>{
+  const s = document.createElement('span'); s.textContent = t; track.appendChild(s);
+});
+
+/* Read state */
+function readKey(dIdx, sIdx){ return 'oxygen_read_'+duties[dIdx].key+'_'+subTemplates[sIdx].id; }
+function isRead(dIdx, sIdx){ return localStorage.getItem(readKey(dIdx,sIdx)) === '1'; }
+function setRead(dIdx, sIdx, val){ if(val){ localStorage.setItem(readKey(dIdx,sIdx),'1'); } else { localStorage.removeItem(readKey(dIdx,sIdx)); } }
+
+/* Duty cards */
+const grid = document.getElementById('dutyGrid');
+function renderDutyCards(){
+  grid.innerHTML='';
+  duties.forEach((d,i)=>{
+    const el=document.createElement('button');
+    el.className='duty'; el.style.animationDelay=(i*70)+'ms';
+    el.setAttribute('data-i',i);
+    el.setAttribute('data-search',(d.title+' '+DATA[d.key].meaning).toLowerCase());
+    el.innerHTML=`
+      <span class="num">${d.n}</span>
+      <span class="ico">${svg(I[d.icon])}</span>
+      <h3>${d.title}</h3>
+      <div class="meta">
+        <span class="badge">Live</span>
+        <span class="open">Explore <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none"/></svg></span>
+      </div>`;
+    el.addEventListener('click',()=>selectDuty(i, true));
+    grid.appendChild(el);
+  });
+}
+renderDutyCards();
+
+/* Search */
+const searchInput = document.getElementById('dutySearch');
+const searchEmpty = document.getElementById('searchEmpty');
+searchInput.addEventListener('input', ()=>{
+  const q = searchInput.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll('.duty').forEach(card=>{
+    const match = !q || card.getAttribute('data-search').includes(q);
+    card.style.display = match ? '' : 'none';
+    if(match) visible++;
+  });
+  searchEmpty.style.display = visible === 0 ? 'block' : 'none';
+});
+
+let currentDutyIndex = 0;
+let currentBookletIndex = 0;
+
+const subgrid=document.getElementById('subgrid');
+function renderSubs(){
+  subgrid.innerHTML='';
+  subTemplates.forEach((s,i)=>{
+    const read = isRead(currentDutyIndex, i);
+    const el=document.createElement('button');
+    el.className='sub'+(read?' is-read':''); el.setAttribute('data-i',i);
+    el.innerHTML=`
+      <span class="urgency ${s.urgency==='now'?'now':'ref'}">${s.urgency==='now'?'Read now':'Reference'}</span>
+      <span class="sico">${svg(I[s.icon])}</span>
+      <div class="skicker">${s.kicker}</div>
+      <h4>${s.name}</h4>
+      <p class="stag">${s.tag}</p>
+      <span class="readmark">✓ Read</span>`;
+    el.addEventListener('click',()=>openModal(currentDutyIndex, i));
+    subgrid.appendChild(el);
+  });
+}
+
+const detailTitle=document.getElementById('detailTitle');
+const detailKicker=document.getElementById('detailKicker');
+const detailLead=document.getElementById('detailLead');
+
+function selectDuty(i, scroll){
+  currentDutyIndex=i;
+  const d=duties[i];
+  detailKicker.textContent=`Duty ${d.n} of 6`;
+  detailTitle.innerHTML = d.title.replace(/\s(&|and|Through)\s/i, m=>` <span class="accent">${m.trim()}</span> `);
+  detailLead.innerHTML = DATA[d.key].meaning;
+  document.getElementById('impulseCta').classList.toggle('show', d.key === 'd5');
+  renderSubs();
+  if(scroll) document.getElementById('detail').scrollIntoView({behavior:'smooth'});
+}
+
+/* Modal builders */
+function buildStarter(data){
+  return `
+  <div class="m-section">
+    <div class="m-kicker"><span class="ln"></span>What This Duty Means</div>
+    <p class="m-text">${data.meaning}</p>
+  </div>
+  <div class="m-section">
+    <div class="m-kicker"><span class="ln"></span>Signs Your Team Feels It</div>
+    <div class="signs-grid">${data.signs.map((s,i)=>`<div class="sign-card"><span class="sn">${i+1}</span><p>${s}</p></div>`).join('')}</div>
+  </div>
+  <div class="m-section">
+    <div class="m-kicker"><span class="ln"></span>Signature Moves \u2014 Pick One This Week</div>
+    <div class="moves-list">${data.moves.map((m,i)=>`<div class="move-row"><span class="mn">${i+1}</span><p><b>${m.t}.</b> ${m.d}</p></div>`).join('')}</div>
+  </div>
+  ${data.coin?`
+  <details class="acc"><summary>How to use COIN <span class="chev"></span></summary>
+  <div class="acc-body"><div class="coin-grid">${data.coin.map(c=>`<div class="coin-card"><span class="cl">${c.l}</span><h5>${c.h}</h5><p>${c.p}</p><span class="ex">${c.ex}</span></div>`).join('')}</div></div>
+  </details>`:''}
+  <details class="acc"><summary>Do\u2019s and Don\u2019ts <span class="chev"></span></summary>
+    <div class="acc-body"><div class="dd-grid">
+      <div class="dd-col do"><h4>✓ Do</h4><ul>${data.dos.map(d=>`<li><span class="ic">✓</span>${d}</li>`).join('')}</ul></div>
+      <div class="dd-col dont"><h4>✕ Don\u2019t</h4><ul>${data.donts.map(d=>`<li><span class="ic">✕</span>${d}</li>`).join('')}</ul></div>
+    </div></div>
+  </details>
+  <details class="acc"><summary>Weekly Rhythm <span class="chev"></span></summary>
+    <div class="acc-body"><table class="rhythm-table"><tr><th>Day</th><th>Move</th><th>Time</th></tr>
+      ${data.rhythm.map(r=>`<tr><td class="day">${r.d}</td><td>${r.m}</td><td class="time">${r.t}</td></tr>`).join('')}
+    </table></div>
+  </details>
+  <details class="acc"><summary>60-Second Self-Check <span class="chev"></span></summary>
+    <div class="acc-body"><div class="check-list">${data.checks.map((c,i)=>`<label class="check-item" data-i="${i}"><input type="checkbox"/><span>${c}</span></label>`).join('')}</div></div>
+  </details>`;
+}
+
+function buildStories(data){
+  return `
+  <div class="m-section">
+    <p class="m-text"><b>The Rapido Way</b> \u2014 what good looks like. <b>Not The Rapido Way</b> \u2014 what quietly breaks trust. <b>Manager\u2019s Move</b> \u2014 one action this week.</p>
+  </div>
+  ${data.stories.map(s=>`
+    <div class="story-card">
+      <div class="stitle"><span class="sn2">${s.n}</span><h4>${s.title}</h4></div>
+      <p class="premise">${s.premise}</p>
+      <div class="lens-grid">
+        <div class="lens-box way"><h5>✓ The Rapido Way</h5><ul>${s.way.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="lens-box not"><h5>✗ Not The Rapido Way</h5><ul>${s.not.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="lens-box move"><h5>→ Manager\u2019s Move</h5><p>${s.move}</p></div>
+      </div>
+    </div>`).join('')}
+  <div class="shared-block"><h4>What These Share</h4><p>${data.shared_stories}</p></div>`;
+}
+
+function buildDilemmas(data){
+  return `
+  <div class="m-section">
+    <p class="m-text">Each dilemma has three reasonable options. One is the <b>better path</b> \u2014 marked clearly.</p>
+  </div>
+  ${data.dilemmas.map(d=>`
+    <div class="dilemma-card">
+      <div class="stitle"><span class="sn2">${d.n}</span><h4>${d.title}</h4></div>
+      <p class="premise">${d.premise}</p>
+      <div class="opt-grid">
+        ${d.opts.map(o=>`<div class="opt ${o.best?'best':''}"><div class="lt">${o.l}</div><h6>${o.h}</h6><p>${o.p}</p></div>`).join('')}
+      </div>
+      <div class="better-note"><b>Better path:</b> ${d.better}</div>
+      <div class="how-line"><b>How:</b> ${d.how}</div>
+    </div>`).join('')}
+  <div class="shared-block"><h4>What These Share</h4><p>${data.shared_dilemmas}</p></div>`;
+}
+
+function buildPlaybooks(data){
+  return `
+  <div class="m-section">
+    <p class="m-text">Three time-bound lists \u2014 <b>Next 10 min · This week · This month</b> \u2014 plus signals to watch for.</p>
+  </div>
+  ${data.playbooks.map(p=>`
+    <div class="pb-card">
+      <div class="stitle"><span class="sn2">${p.n}</span><h4>${p.title}</h4></div>
+      <p class="premise">${p.premise}</p>
+      <div class="pb-grid">
+        <div class="pb-col"><h6>Next 10 min</h6><ul>${p.ten.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="pb-col"><h6>This week</h6><ul>${p.week.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="pb-col"><h6>This month</h6><ul>${p.month.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>
+      <div class="watch-line"><b>Watch:</b> ${p.watch}</div>
+    </div>`).join('')}
+  <div class="shared-block"><h4>Across All Playbooks</h4><p>${data.shared_playbooks}</p></div>`;
+}
+
+/* Modal */
+const modalOverlay=document.getElementById('modalOverlay');
+const modalBody=document.getElementById('modalBody');
+const modalTitle=document.getElementById('modalTitle');
+const modalLead=document.getElementById('modalLead');
+const modalEyebrow=document.getElementById('modalEyebrow');
+const modalIcon=document.getElementById('modalIcon');
+const crumbDuty=document.getElementById('crumbDuty');
+const crumbBooklet=document.getElementById('crumbBooklet');
+const navCenterLabel=document.getElementById('navCenterLabel');
+const readCheckbox=document.getElementById('readCheckbox');
+
+function renderModal(dutyIdx, subIdx){
+  const duty = duties[dutyIdx];
+  const data = DATA[duty.key];
+  const sub = subTemplates[subIdx];
+  currentDutyIndex = dutyIdx;
+  currentBookletIndex = subIdx;
+
+  modalEyebrow.textContent = `${sub.kicker} · Duty ${duty.n} of 6`;
+  modalIcon.innerHTML = svg(I[sub.icon]);
+  crumbDuty.textContent = duty.title;
+  crumbBooklet.textContent = sub.name;
+  navCenterLabel.textContent = `Booklet ${subIdx+1} of 4`;
+
+  let body='', title='', lead='';
+  if(sub.id==='starter'){ title=`Starter Pack \u2014 ${duty.title}`; lead='What this duty means, in plain terms.'; body=buildStarter(data); }
+  else if(sub.id==='stories'){ title=`Real Stories \u2014 ${duty.title}`; lead='Two real moments. The Rapido Way. Your move.'; body=buildStories(data); }
+  else if(sub.id==='dilemmas'){ title=`Tough Calls \u2014 ${duty.title}`; lead='Two reasonable things pulling opposite ways.'; body=buildDilemmas(data); }
+  else { title=`Do This \u2014 ${duty.title}`; lead='Moment-of playbooks.'; body=buildPlaybooks(data); }
+
+  modalTitle.textContent = title;
+  modalLead.textContent = lead;
+  modalBody.innerHTML = body;
+  modalBody.scrollTop = 0;
+  readCheckbox.checked = isRead(dutyIdx, subIdx);
+  wireModalInteractions();
+}
+
+function openModal(dutyIdx, subIdx){
+  renderModal(dutyIdx, subIdx);
+  document.body.classList.add('modal-open');
+  modalOverlay.classList.add('open');
+}
+function updateProgressChip(){
+  let count = 0;
+  duties.forEach((d,di)=>{ subTemplates.forEach((s,si)=>{ if(isRead(di,si)) count++; }); });
+  const total = duties.length * subTemplates.length;
+  document.getElementById('prCount').textContent = count;
+  document.getElementById('prText').textContent = count;
+  const circumference = 97.4;
+  const offset = circumference - (count/total)*circumference;
+  document.getElementById('prFg').style.strokeDashoffset = offset;
+}
+
+function closeModal(){
+  modalOverlay.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  renderSubs();
+  updateProgressChip();
+}
+function wireModalInteractions(){
+  modalBody.querySelectorAll('.check-item input').forEach(inp=>{
+    inp.addEventListener('change',()=>{ inp.closest('.check-item').classList.toggle('checked', inp.checked); });
+  });
+}
+
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+document.getElementById('backToDuties').addEventListener('click', (e)=>{ e.preventDefault(); closeModal(); });
+modalOverlay.addEventListener('click',(e)=>{ if(e.target===modalOverlay) closeModal(); });
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && modalOverlay.classList.contains('open')) closeModal(); });
+
+readCheckbox.addEventListener('change', ()=>{ setRead(currentDutyIndex, currentBookletIndex, readCheckbox.checked); updateProgressChip(); });
+
+document.getElementById('prevBooklet').addEventListener('click', ()=>{
+  const next = (currentBookletIndex - 1 + subTemplates.length) % subTemplates.length;
+  renderModal(currentDutyIndex, next);
+});
+document.getElementById('nextBooklet').addEventListener('click', ()=>{
+  const next = (currentBookletIndex + 1) % subTemplates.length;
+  renderModal(currentDutyIndex, next);
+});
+document.getElementById('prevDuty').addEventListener('click', ()=>{
+  const next = (currentDutyIndex - 1 + duties.length) % duties.length;
+  renderModal(next, currentBookletIndex);
+});
+document.getElementById('nextDuty').addEventListener('click', ()=>{
+  const next = (currentDutyIndex + 1) % duties.length;
+  renderModal(next, currentBookletIndex);
+});
+
+selectDuty(0, false);
+updateProgressChip();
+
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled',window.scrollY>40); });
+
+/* Media upload */
+const mediaFrame = document.getElementById('mediaFrame');
+const mfChooseBtn = document.getElementById('mfChooseBtn');
+const mfFileInput = document.getElementById('mfFileInput');
+const MF_KEY = 'oxygen_hero_media';
+
+function showMediaPreview(url, type){
+  mediaFrame.classList.add('has-media');
+  mediaFrame.innerHTML = `
+    <div class="mf-preview-wrap">
+      ${type.startsWith('video') ? `<video class="mf-preview" src="${url}" controls playsinline></video>` : `<img class="mf-preview" src="${url}" alt="Team photo">`}
+      <button class="mf-remove" id="mfRemoveBtn" type="button">✕ Remove</button>
+    </div>`;
+  document.getElementById('mfRemoveBtn').addEventListener('click', resetMediaFrame);
+}
+
+function resetMediaFrame(){
+  localStorage.removeItem(MF_KEY);
+  mediaFrame.classList.remove('has-media');
+  mediaFrame.innerHTML = `
+    <div class="mf-icon"><svg viewBox="0 0 24 24"><path d="M4 7l4-4h8l4 4M4 7v13h16V7M4 7h16M9 12h6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p><b>Add a real photo or short video here</b> — a team moment, a manager 1:1, or a short welcome clip works well. Drag a file in, or choose one from your device.</p>
+    <button class="mf-btn" type="button" id="mfChooseBtn">Choose photo or video</button>
+    <input type="file" id="mfFileInput" accept="image/*,video/*" style="display:none">`;
+  wireMediaFrame();
+}
+
+function handleFile(file){
+  if(!file) return;
+  const url = URL.createObjectURL(file);
+  showMediaPreview(url, file.type);
+  if(file.type.startsWith('image/') && file.size < 3_000_000){
+    const reader = new FileReader();
+    reader.onload = ()=>{ try{ localStorage.setItem(MF_KEY, JSON.stringify({type:file.type, data:reader.result})); }catch(e){} };
+    reader.readAsDataURL(file);
+  }
+}
+
+function wireMediaFrame(){
+  const chooseBtn = document.getElementById('mfChooseBtn');
+  const fileInput = document.getElementById('mfFileInput');
+  if(!chooseBtn || !fileInput) return;
+  chooseBtn.addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', (e)=>{ if(e.target.files[0]) handleFile(e.target.files[0]); });
+}
+wireMediaFrame();
+
+['dragenter','dragover'].forEach(evt=>{
+  mediaFrame.addEventListener(evt, (e)=>{ e.preventDefault(); mediaFrame.classList.add('drag-over'); });
+});
+['dragleave','drop'].forEach(evt=>{
+  mediaFrame.addEventListener(evt, (e)=>{ e.preventDefault(); mediaFrame.classList.remove('drag-over'); });
+});
+mediaFrame.addEventListener('drop', (e)=>{
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if(file) handleFile(file);
+});
+
+(function restoreMedia(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(MF_KEY) || 'null');
+    if(saved && saved.data) showMediaPreview(saved.data, saved.type);
+  }catch(e){}
+})();
+
+/* Help bubble */
+const helpFab=document.getElementById('helpFab');
+const helpCard=document.getElementById('helpCard');
+const closeBubble=document.getElementById('closeBubble');
+helpFab.addEventListener('click',(e)=>{e.stopPropagation();helpCard.classList.toggle('open');});
+closeBubble.addEventListener('click',(e)=>{e.stopPropagation();helpCard.classList.remove('open');});
+document.addEventListener('click',(e)=>{ if(!e.target.closest('.help-bubble')) helpCard.classList.remove('open'); });
+</script>
+</body>
+</html>
